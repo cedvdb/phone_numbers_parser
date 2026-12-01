@@ -1,3 +1,6 @@
+## 9.2.4
+- Upgrade metadata
+
 ## 9.2.3
 - Match `leadingDigits` as a pattern when the destination country is
   resolved from a shared calling code, instead of comparing it as a literal

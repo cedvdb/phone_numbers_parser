@@ -293,12 +293,12 @@ const metadataExamplesByIsoCode = {
   IsoCode.BJ: PhoneMetadataExamples(
     fixedLine: r"0120211234",
     mobile: r"0195123456",
-    voip: r"85751234",
+    voip: r"",
     tollFree: r"",
     premiumRate: r"",
     sharedCost: r"",
     personalNumber: r"",
-    uan: r"81123456",
+    uan: r"",
     pager: r"",
     voiceMail: r"",
   ),
@@ -1097,7 +1097,7 @@ const metadataExamplesByIsoCode = {
   IsoCode.GY: PhoneMetadataExamples(
     fixedLine: r"2201234",
     mobile: r"6091234",
-    voip: r"5151234",
+    voip: r"",
     tollFree: r"2891234",
     premiumRate: r"9008123",
     sharedCost: r"",
@@ -2931,7 +2931,7 @@ const metadataExamplesByIsoCode = {
     voiceMail: r"",
   ),
   IsoCode.ZW: PhoneMetadataExamples(
-    fixedLine: r"1312345",
+    fixedLine: r"202012345",
     mobile: r"712345678",
     voip: r"8686123456",
     tollFree: r"8001234",
