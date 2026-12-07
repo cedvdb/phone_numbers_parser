@@ -196,15 +196,25 @@ void main() {
           ).international,
           equals('+33686579014'),
         );
-        // a destination sharing the country code is kept
+        // a destination sharing the country code is kept (unlike
+        // libphonenumber, which switches these to US and KZ)
         expect(
           PhoneNumber.parse('+1 202 555 0128', destinationCountry: IsoCode.CA)
               .isoCode,
           equals(IsoCode.CA),
         );
-        // an incomplete country code does not change the destination
+        expect(
+          PhoneNumber.parse('+7 705 123 4567', destinationCountry: IsoCode.RU)
+              .isoCode,
+          equals(IsoCode.RU),
+        );
+        // an incomplete or missing country code does not change the destination
         expect(
           PhoneNumber.parse('+4', destinationCountry: IsoCode.FR).isoCode,
+          equals(IsoCode.FR),
+        );
+        expect(
+          PhoneNumber.parse('+', destinationCountry: IsoCode.FR).isoCode,
           equals(IsoCode.FR),
         );
       });

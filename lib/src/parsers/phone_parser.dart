@@ -168,8 +168,9 @@ abstract class PhoneParser {
       final (countryCode, nsn) =
           CountryCodeParser.extractCountryCode(phoneWithoutExitCode);
       return MetadataFinder.findMetadataForCountryCode(countryCode, nsn);
-    } on PhoneNumberException {
-      return null;
+    } on PhoneNumberException catch (e) {
+      if (e.code == Code.notFound || e.code == Code.invalid) return null;
+      rethrow;
     }
   }
 }
