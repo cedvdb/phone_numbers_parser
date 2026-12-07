@@ -1,3 +1,9 @@
+## 9.2.5
+- Keep the country calling code that follows an exit code when a
+  `destinationCountry` is provided, instead of stripping digits and
+  replacing them with the destination's country code (`+44 655 5705 76`
+  with `destinationCountry: IsoCode.FR` now resolves to GB instead of FR).
+
 ## 9.2.4
 - Upgrade metadata
 

@@ -159,6 +159,66 @@ void main() {
         );
       });
 
+      test('should keep the country code that follows an exit code', () {
+        // the destination country is not where the number goes when the exit
+        // code is followed by the country code of another country: that
+        // country code used to be cut off and replaced by the destination's,
+        // which turned a number for one country into a number of another.
+        final gb = '+44655570576';
+        for (final parsed in [
+          PhoneNumber.parse('+44 655 5705 76', destinationCountry: IsoCode.FR),
+          PhoneNumber.parse(
+            '00 44 655 5705 76',
+            callerCountry: IsoCode.FR,
+            destinationCountry: IsoCode.FR,
+          ),
+          PhoneNumber.parse(
+            '011 44 655 5705 76',
+            callerCountry: IsoCode.US,
+            destinationCountry: IsoCode.US,
+          ),
+        ]) {
+          expect(parsed.isoCode, equals(IsoCode.GB));
+          expect(parsed.international, equals(gb));
+        }
+        expect(
+          PhoneNumber.parse('+44 7911 123456', destinationCountry: IsoCode.FR)
+              .international,
+          equals('+447911123456'),
+        );
+
+        // the country code of the destination is still removed
+        expect(
+          PhoneNumber.parse(
+            '00 33 6 86 57 90 14',
+            callerCountry: IsoCode.FR,
+            destinationCountry: IsoCode.FR,
+          ).international,
+          equals('+33686579014'),
+        );
+        // a destination sharing the country code is kept (unlike
+        // libphonenumber, which switches these to US and KZ)
+        expect(
+          PhoneNumber.parse('+1 202 555 0128', destinationCountry: IsoCode.CA)
+              .isoCode,
+          equals(IsoCode.CA),
+        );
+        expect(
+          PhoneNumber.parse('+7 705 123 4567', destinationCountry: IsoCode.RU)
+              .isoCode,
+          equals(IsoCode.RU),
+        );
+        // an incomplete or missing country code does not change the destination
+        expect(
+          PhoneNumber.parse('+4', destinationCountry: IsoCode.FR).isoCode,
+          equals(IsoCode.FR),
+        );
+        expect(
+          PhoneNumber.parse('+', destinationCountry: IsoCode.FR).isoCode,
+          equals(IsoCode.FR),
+        );
+      });
+
       test('should parse with raw phone number', () {
         PhoneNumber parse(n) => PhoneNumber.parse(n);
         // basic

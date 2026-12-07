@@ -65,6 +65,16 @@ abstract class PhoneParser {
       callerCountryMetadata: callerMetadata,
     );
 
+    // an exit code is followed by a country code. When it is the country code
+    // of another country than the destination provided, the number is for that
+    // country: the destination must not overwrite the code the number contains.
+    if (destinationMetadata != null &&
+        exitCode.isNotEmpty &&
+        !withoutExitCode.startsWith(destinationMetadata.countryCode)) {
+      destinationMetadata =
+          _findMetadataForCountryCode(withoutExitCode) ?? destinationMetadata;
+    }
+
     // if no destination metadata was provided we have to find it,
     destinationMetadata ??= _findDestinationMetadata(
       exitCode: exitCode,
@@ -146,5 +156,21 @@ abstract class PhoneParser {
         MetadataFinder.findMetadataForCountryCode(countryCode, nsn);
     assert(metadata != null, 'no metadata found for country code $countryCode');
     return metadata!;
+  }
+
+  // finds the metadata of the country code a phone number starts with, or null
+  // when it does not start with a known country code (for example while the
+  // country code is still being typed).
+  static PhoneMetadata? _findMetadataForCountryCode(
+    String phoneWithoutExitCode,
+  ) {
+    try {
+      final (countryCode, nsn) =
+          CountryCodeParser.extractCountryCode(phoneWithoutExitCode);
+      return MetadataFinder.findMetadataForCountryCode(countryCode, nsn);
+    } on PhoneNumberException catch (e) {
+      if (e.code == Code.notFound || e.code == Code.invalid) return null;
+      rethrow;
+    }
   }
 }
