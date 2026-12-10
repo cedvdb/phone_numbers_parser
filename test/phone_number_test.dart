@@ -580,6 +580,32 @@ void main() {
       expect(national('8005553535', IsoCode.RU), equals('8 (800) 555-35-35'));
     });
 
+    test('should apply the formatting rule of a country without prefix', () {
+      // Chile and Gabon have no national prefix, but their metadata still
+      // has a national prefix formatting rule: `($FG)` and `0$FG`.
+      // libphonenumber applies it to the national format.
+      String format(String nsn, IsoCode isoCode, PhoneNumberFormat format) =>
+          PhoneNumber(isoCode: isoCode, nsn: nsn).format(format: format);
+      String national(String nsn, IsoCode isoCode) =>
+          format(nsn, isoCode, PhoneNumberFormat.national);
+
+      expect(national('221234567', IsoCode.CL), equals('(2) 2123 4567'));
+      expect(national('321234567', IsoCode.CL), equals('(32) 123 4567'));
+      expect(national('961234567', IsoCode.CL), equals('9 6123 4567'));
+      expect(national('7441234', IsoCode.GA), equals('07 44 12 34'));
+      expect(national('60312349', IsoCode.GA), equals('060 31 23 49'));
+      expect(national('01441234', IsoCode.GA), equals('01 44 12 34'));
+      // the other formats do not use the rule
+      expect(
+        format('221234567', IsoCode.CL, PhoneNumberFormat.nsn),
+        equals('2 2123 4567'),
+      );
+      expect(
+        format('7441234', IsoCode.GA, PhoneNumberFormat.international),
+        equals('+241 7 44 12 34'),
+      );
+    });
+
     test('should not include the national prefix in the nsn format', () {
       String nsn(String nsn, IsoCode isoCode) => PhoneNumber(
             isoCode: isoCode,
