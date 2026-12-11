@@ -151,7 +151,9 @@ class PhoneNumberFormatter {
   /// the rule `$NP$FG`, which becomes `0$2 15-$3-$4`: `$FG` refers to the
   /// first group used by the format, not to the first group of the pattern.
   ///
-  /// A country without a national prefix keeps its format untouched.
+  /// The rule is applied even when the country has no national prefix, as in
+  /// libphonenumber. Chile has none, but its rule `($FG)` still puts the area
+  /// code in parentheses: `(2) 2123 4567`.
   static String _withNationalPrefix({
     required String formatRule,
     required String? nationalPrefixRule,
@@ -159,9 +161,7 @@ class PhoneNumberFormatter {
   }) {
     if (nationalPrefixRule == null ||
         nationalPrefixRule.isEmpty ||
-        nationalPrefixRule == 'NA' ||
-        nationalPrefix == null ||
-        nationalPrefix.isEmpty) {
+        nationalPrefixRule == 'NA') {
       return formatRule;
     }
     final firstGroupReference = RegExp(r'\$\d').firstMatch(formatRule);
@@ -169,7 +169,7 @@ class PhoneNumberFormatter {
       return formatRule;
     }
     final rule = nationalPrefixRule
-        .replaceAll(r'$NP', nationalPrefix)
+        .replaceAll(r'$NP', nationalPrefix ?? '')
         .replaceAll(r'$FG', firstGroupReference.group(0)!);
     return formatRule.replaceRange(
       firstGroupReference.start,

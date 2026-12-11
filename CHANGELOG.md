@@ -1,3 +1,10 @@
+## 9.2.6
+- Apply the national prefix formatting rule in the national format of a
+  country without a national prefix, as libphonenumber does. Chile and Gabon
+  have no national prefix but still have a rule: `+56 2 2123 4567` is now
+  formatted `(2) 2123 4567` instead of `2 2123 4567`, and `+241 7 44 12 34`
+  is now formatted `07 44 12 34` instead of `7 44 12 34`.
+
 ## 9.2.5
 - Keep the country calling code that follows an exit code when a
   `destinationCountry` is provided, instead of stripping digits and
