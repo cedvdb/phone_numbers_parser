@@ -108,22 +108,29 @@ abstract class PhoneParser {
     }
 
     final containsCountryCode = national.length != withoutExitCode.length;
-    // if the phone number contained a country code, it should be in its
-    // international form and we should not transform it. Normally it should not
-    // contain a national prefix after the country code, however we let it slide
-    // to cover a wider range of incorrect input.
-    // A local number is only transformed: the transformation already removes
-    // the national prefix, removing it before would strip it twice
-    // (8 800 555-35-35 in RU).
-    final nsn = containsCountryCode
-        ? NationalNumberParser.extractNationalPrefix(
-            national,
-            destinationMetadata,
-          ).$2
-        : NationalNumberParser.transformLocalNsnToInternationalUsingPatterns(
-            national,
-            destinationMetadata,
-          );
+    // The national prefix for parsing is removed, and the transform rule
+    // applied, whether or not the number contained a country code, as in
+    // libphonenumber: +54 343 15 555 1212 is +54 9 343 555 1212 in AR.
+    // The transformation already removes the national prefix, removing it
+    // before would strip it twice (8 800 555-35-35 in RU).
+    var nsn =
+        NationalNumberParser.transformLocalNsnToInternationalUsingPatterns(
+      national,
+      destinationMetadata,
+    );
+    // After a country code, the transform is only kept when it gives a valid
+    // number without adding digits. A transform that adds digits completes a
+    // short local number with its area code (295 1234 is 441 295 1234 in BM):
+    // after a country code it would rewrite a number still being typed.
+    // Otherwise only the national prefix is removed, as before.
+    if (containsCountryCode &&
+        (nsn.length > national.length ||
+            !Validator.validateWithPattern(destinationMetadata.isoCode, nsn))) {
+      nsn = NationalNumberParser.extractNationalPrefix(
+        national,
+        destinationMetadata,
+      ).$2;
+    }
 
     // at this point we have the phone number that has been processed, but
     // if it is invalid, we remove the processing of the nsn part
