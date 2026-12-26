@@ -304,6 +304,20 @@ void main() {
         testParse('640211234567');
       });
 
+      test('should parse and find a number with full-width digits', () {
+        // what a japanese keyboard types when it is not in half-width mode
+        const expected = PhoneNumber(isoCode: IsoCode.JP, nsn: '9012345678');
+        expect(
+          PhoneNumber.parse('０９０－１２３４－５６７８', callerCountry: IsoCode.JP),
+          equals(expected),
+        );
+        expect(PhoneNumber.parse('＋８１ ９０ １２３４ ５６７８'), equals(expected));
+        expect(
+          PhoneNumber.findPotentialPhoneNumbers('電話 ＋８１ ９０ １２３４ ５６７８ まで'),
+          equals([expected]),
+        );
+      });
+
       test('should parse incomplete phone numbers', () {
         // fr no transformation required except removing prefixes
         expect(

@@ -4,7 +4,8 @@ import '../regex/constants.dart';
 abstract class TextParser {
   /// Normalize phone number so it's only digits and possible + sign.
   ///
-  /// It also converts easthern arabic digits to westhern arabic.
+  /// It also converts easthern arabic digits and full-width digits (`０９０`)
+  /// to westhern arabic.
   ///
   /// Note that any character that is not a digit, a `+` sign or one of the
   /// accepted separators (whitespace, parentheses, brackets, dash, dot, slash)

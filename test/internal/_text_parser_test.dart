@@ -25,6 +25,23 @@ void main() {
       expect(TextParser.normalizePhoneNumber('＋۹۹۹۹'), equals('+9999'));
     });
 
+    test('should normalize every kind of digit it finds in a text', () {
+      for (final digits in [
+        '0123456789',
+        '０１２３４５６７８９',
+        '٠١٢٣٤٥٦٧٨٩',
+        '۰۱۲۳۴۵۶۷۸۹',
+      ]) {
+        final found = TextParser.findPotentialPhoneNumbers(digits).single;
+        expect(found.group(0), equals(digits));
+        expect(
+          TextParser.normalizePhoneNumber(digits),
+          equals('0123456789'),
+          reason: digits,
+        );
+      }
+    });
+
     test('should drop characters that are not part of a phone number', () {
       // letters are not normalized, they are dropped (known limitation)
       expect(TextParser.normalizePhoneNumber('1-800-FLOWERS'), equals('1800'));
