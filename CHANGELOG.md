@@ -1,3 +1,10 @@
+## 9.2.8
+- Normalize full-width digits (`０９０`) to ascii when parsing, as
+  libphonenumber does. A number typed with an east asian keyboard not in
+  half-width mode now parses: `０９０－１２３４－５６７８` with caller Japan is
+  `+819012345678` instead of an empty nsn. The full-width hyphen `－` is
+  still not accepted by the text search.
+
 ## 9.2.7
 - Apply national prefix transformation rules after a country calling code.
   Argentinian mobile numbers written with the local `15` now parse correctly.
