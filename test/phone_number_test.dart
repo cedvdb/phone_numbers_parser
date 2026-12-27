@@ -103,8 +103,7 @@ void main() {
 
       test('should remove the national prefix after a country code', () {
         // a number that contains a country code is already in its
-        // international form: only the national prefix is removed after it,
-        // the local transform is not applied.
+        // international form: a national prefix typed after it is removed.
         expect(
           PhoneNumber.parse('+7 8 800 555 35 35').international,
           equals('+78005553535'),
@@ -120,6 +119,33 @@ void main() {
         expect(
           PhoneNumber.parse('+33 0 6 86 57 90 14').international,
           equals('+33686579014'),
+        );
+      });
+
+      test('should apply the transform rule after a country code', () {
+        // libphonenumber applies the national prefix for parsing and its
+        // transform rule after a country code too: an Argentinian mobile
+        // written with its local 15 is +54 9 followed by the area code.
+        for (final (input, international) in [
+          ('+54 11 15 2345 6789', '+5491123456789'),
+          ('+54 343 15 555 1212', '+5493435551212'),
+          ('0054 343 15 555 1212', '+5493435551212'),
+        ]) {
+          final parsed = PhoneNumber.parse(input, callerCountry: IsoCode.FR);
+          expect(parsed.international, equals(international), reason: input);
+          expect(parsed.isValid(), isTrue, reason: input);
+        }
+        // a transform that adds digits completes a short local number, it is
+        // not applied after a country code: an incomplete number is kept as
+        // typed instead of becoming another valid number (20 20 212 34 in MG).
+        final incomplete = PhoneNumber.parse('+261 20 21 234');
+        expect(incomplete.nsn, equals('2021234'));
+        expect(incomplete.isValid(), isFalse);
+        // when the transform does not give a valid number, the national
+        // prefix alone is still removed: in CO 03 also reads as a carrier code.
+        expect(
+          PhoneNumber.parse('+57 0 321 123 4567').international,
+          equals('+573211234567'),
         );
       });
 
