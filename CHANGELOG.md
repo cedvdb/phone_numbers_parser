@@ -1,3 +1,8 @@
+## 9.2.7
+- Apply national prefix transformation rules after a country calling code.
+  Argentinian mobile numbers written with the local `15` now parse correctly.
+  For example, `+54 11 15 2345 6789` becomes `+54 9 11 2345 6789`.
+
 ## 9.2.6
 - Apply the national prefix formatting rule in the national format of a
   country without a national prefix, as libphonenumber does. Chile and Gabon
