@@ -17,7 +17,7 @@ class Constants {
   static const String _punctuation = r' ()\[\]\-\.\/\\';
   static const String _plus = r'+＋';
 
-  /// Westhen and easthern arabic numerals
+  /// Westhen (ascii and full-width) and easthern arabic numerals
   static const String _digits = r'0-9０-９٠-٩۰-۹';
 
   /// Regex to find possible phone number candidates in a string.
@@ -32,6 +32,7 @@ class Constants {
       '[$_plus$_digits](?:[$_punctuation]{0,3}[$_digits]){6,}';
 
   // Replace Easthern to Westhern arabic numbers https://en.wikipedia.org/wiki/Eastern_Arabic_numerals
+  // and full-width digits, typed with an east asian keyboard, to ascii digits
   static Map<String, String> allNormalizationMappings = {
     '+': '+',
     '＋': '+',
@@ -45,6 +46,16 @@ class Constants {
     '7': '7',
     '8': '8',
     '9': '9',
+    '０': '0',
+    '１': '1',
+    '２': '2',
+    '３': '3',
+    '４': '4',
+    '５': '5',
+    '６': '6',
+    '７': '7',
+    '８': '8',
+    '９': '9',
     '٠': '0',
     '١': '1',
     '٢': '2',
