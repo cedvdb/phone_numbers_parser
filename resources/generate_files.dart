@@ -39,7 +39,7 @@ Future writeCountryCodeMap(Map<String, List<IsoCode>> countryCodeMap) async {
       'const countryCodeToIsoCode = {%%};';
   var body = '';
   countryCodeMap.forEach((key, value) {
-    body += "'$key': [${value.map((v) => "$v").join(',')}],";
+    body += "'${int.parse(key)}': [${value.map((v) => "$v").join(',')}],";
   });
   content = content.replaceFirst('%%', body);
   print(content);
