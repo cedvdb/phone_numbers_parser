@@ -35,8 +35,8 @@ abstract class CountryCodeParser {
       }
     }
     throw PhoneNumberException(
-        code: Code.notFound,
-        description:
-            'country calling code not found in phone number $phoneNumber');
+      code: Code.notFound,
+      description: 'country calling code not found in the phone number',
+    );
   }
 }

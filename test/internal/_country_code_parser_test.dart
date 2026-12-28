@@ -31,5 +31,17 @@ void main() {
         ),
       );
     });
+
+    test('should not expose the phone number in the notFound exception', () {
+      expect(
+        () => CountryCodeParser.extractCountryCode('0478888888'),
+        throwsA(
+          isA<PhoneNumberException>()
+              .having((e) => e.code, 'code', Code.notFound)
+              .having((e) => e.toString(), 'toString()',
+                  isNot(contains('478888888'))),
+        ),
+      );
+    });
   });
 }
