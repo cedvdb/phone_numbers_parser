@@ -90,7 +90,8 @@ String encodeExamples(PhoneMetadataExamples examples) {
 }
 
 String _enc(v) {
-  if (v is String) return 'r"$v"';
-  if (v == null) return 'null';
-  return jsonEncode(v);
+  // a raw string cannot hold a quote or a line break
+  if (v is String && !v.contains(RegExp(r'["\r\n]'))) return 'r"$v"';
+  // JSON does not escape `$`, Dart would interpolate it
+  return jsonEncode(v).replaceAll(r'$', r'\$');
 }
