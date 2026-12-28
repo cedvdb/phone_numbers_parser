@@ -32,14 +32,18 @@ void main() {
       );
     });
 
-    test('should not expose the phone number in the notFound exception', () {
+    test('should only hint at the phone number in the notFound exception', () {
       expect(
         () => CountryCodeParser.extractCountryCode('0478888888'),
         throwsA(
           isA<PhoneNumberException>()
               .having((e) => e.code, 'code', Code.notFound)
-              .having((e) => e.toString(), 'toString()',
-                  isNot(contains('478888888'))),
+              .having(
+                (e) => e.description,
+                'description',
+                'country calling code not found in the phone number '
+                    '(10 digits, starts with 047)',
+              ),
         ),
       );
     });

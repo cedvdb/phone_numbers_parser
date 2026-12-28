@@ -36,7 +36,8 @@ abstract class CountryCodeParser {
     }
     throw PhoneNumberException(
       code: Code.notFound,
-      description: 'country calling code not found in the phone number',
+      description: 'country calling code not found in the phone number '
+          '(${phoneNumber.length} digits, starts with $longestPotentialCountryCode)',
     );
   }
 }
