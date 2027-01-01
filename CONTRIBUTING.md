@@ -1,7 +1,7 @@
 # Contributing
 
 ## MetaData
-phone_numbers_parser is using metadata from [Google's libphonenumber](https://github.com/googlei18n/libphonenumber).
+phone_numbers_parser is using metadata from [Google's libphonenumber](https://github.com/google/libphonenumber).
 We try to keep the metadata of phone_numbers_parser up to date and making sure you are running on the latest release will be sufficient for most apps. However, you can also update the metadata youself by following these 3 steps:
 
 1. Download the XML file
@@ -10,7 +10,7 @@ We try to keep the metadata of phone_numbers_parser up to date and making sure y
 
 ## 1. Copy phone number metadata
 
-Copy this file https://github.com/googlei18n/libphonenumber/blob/master/resources/PhoneNumberMetadata.xml into resources/data_sources/PhoneNumberMetadata.xml
+Copy this file https://github.com/google/libphonenumber/blob/master/resources/PhoneNumberMetadata.xml into resources/data_sources/PhoneNumberMetadata.xml
 
 ## 2. Process Metadata
 
