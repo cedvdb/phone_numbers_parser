@@ -1,3 +1,6 @@
+## 9.2.9
+- Upgrade metadata
+
 ## 9.2.8
 - Normalize full-width digits (`０９０`) to ascii when parsing, as
   libphonenumber does. A number typed with an east asian keyboard not in

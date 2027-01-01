@@ -2540,14 +2540,7 @@ const metadataFormatsByIsoCode = <IsoCode, PhoneMetadataFormatDefinition>{
       PhoneMetadataFormat(
         pattern: r"(\d{3})(\d{3})(\d{3})",
         nationalPrefixFormattingRule: r"$NP$FG",
-        leadingDigits: ["70"],
-        format: r"$1 $2 $3",
-        intlFormat: null,
-      ),
-      PhoneMetadataFormat(
-        pattern: r"(\d{3})(\d{3})(\d{3})",
-        nationalPrefixFormattingRule: r"($NP$FG)",
-        leadingDigits: ["81"],
+        leadingDigits: ["70|81"],
         format: r"$1 $2 $3",
         intlFormat: null,
       ),
@@ -3585,9 +3578,16 @@ const metadataFormatsByIsoCode = <IsoCode, PhoneMetadataFormatDefinition>{
   IsoCode.MC: PhoneMetadataFormatListDefinition(
     formats: [
       PhoneMetadataFormat(
+        pattern: r"(\d{2})(\d{2})(\d{2})(\d{2})",
+        nationalPrefixFormattingRule: null,
+        leadingDigits: ["80"],
+        format: r"$1 $2 $3 $4",
+        intlFormat: r"NA",
+      ),
+      PhoneMetadataFormat(
         pattern: r"(\d{3})(\d{3})(\d{2})",
         nationalPrefixFormattingRule: null,
-        leadingDigits: ["87"],
+        leadingDigits: ["8"],
         format: r"$1 $2 $3",
         intlFormat: r"NA",
       ),
@@ -3601,7 +3601,7 @@ const metadataFormatsByIsoCode = <IsoCode, PhoneMetadataFormatDefinition>{
       PhoneMetadataFormat(
         pattern: r"(\d{2})(\d{2})(\d{2})(\d{2})",
         nationalPrefixFormattingRule: null,
-        leadingDigits: ["[389]"],
+        leadingDigits: ["[39]"],
         format: r"$1 $2 $3 $4",
         intlFormat: null,
       ),
@@ -3876,7 +3876,7 @@ const metadataFormatsByIsoCode = <IsoCode, PhoneMetadataFormatDefinition>{
       PhoneMetadataFormat(
         pattern: r"(\d{2})(\d{2})(\d{2})(\d{2})",
         nationalPrefixFormattingRule: null,
-        leadingDigits: ["[2-48]"],
+        leadingDigits: ["[2-478]"],
         format: r"$1 $2 $3 $4",
         intlFormat: null,
       )
@@ -4257,14 +4257,14 @@ const metadataFormatsByIsoCode = <IsoCode, PhoneMetadataFormatDefinition>{
       PhoneMetadataFormat(
         pattern: r"(\d{3})(\d{2})(\d{3})",
         nationalPrefixFormattingRule: null,
-        leadingDigits: ["[489]"],
+        leadingDigits: ["8"],
         format: r"$1 $2 $3",
         intlFormat: null,
       ),
       PhoneMetadataFormat(
         pattern: r"(\d{2})(\d{2})(\d{2})(\d{2})",
         nationalPrefixFormattingRule: null,
-        leadingDigits: ["[235-7]"],
+        leadingDigits: ["[2-79]"],
         format: r"$1 $2 $3 $4",
         intlFormat: null,
       )
@@ -5783,6 +5783,13 @@ const metadataFormatsByIsoCode = <IsoCode, PhoneMetadataFormatDefinition>{
         leadingDigits: ["7"],
         format: r"$1 $2 $3",
         intlFormat: null,
+      ),
+      PhoneMetadataFormat(
+        pattern: r"(\d{5})(\d{2})(\d{4})",
+        nationalPrefixFormattingRule: null,
+        leadingDigits: ["0"],
+        format: r"$1 $2 $3",
+        intlFormat: r"NA",
       )
     ],
   ),

@@ -806,7 +806,7 @@ const metadataByIsoCode = {
   IsoCode.IM: PhoneMetadata(
     countryCode: r"44",
     isoCode: IsoCode.IM,
-    leadingDigits: r"74576|(?:16|7[56])24",
+    leadingDigits: null,
     internationalPrefix: r"00",
     nationalPrefix: r"0",
     isMainCountryForDialCode: false,
